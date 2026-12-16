@@ -1,229 +1,1115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sajina | Video Editor &amp; Content Creator</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root { color-scheme: light; --bg:#fcf8ee; --ink:#1f2018; --soft:#66685a; --lav:#eee5d5; --blush:#d9cab2; --sage:#596b45; --sky:#e3f6cf; --accent:#1f2018; --on:#fcf8ee; }
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --bg:#181a13; --ink:#f4f1e6; --soft:#b9baa9; --lav:#2b2c22; --blush:#4a4232; --sage:#38462b; --sky:#2c3b20; --accent:#e3f6cf; --on:#181a13; }
-}
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font: 17px/1.65 "Poppins", system-ui, sans-serif; }
-h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; line-height: 1.1; }
-h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
-h2 { font-size: 2.2rem; margin-bottom: 1.2rem; }
-a { color: inherit; }
-nav, header, section, footer { max-width: 1040px; margin: auto; padding: 1.2rem; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; }
-nav a { text-decoration: none; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding-block: 3rem; }
-header > div:first-child { flex: 1 1 340px; }
-header p { max-width: 32rem; color: var(--soft); margin: 1rem 0 1.5rem; }
-.fan { flex: 1 1 280px; height: 340px; position: relative; }
-.fan span { position: absolute; top: 20px; left: calc(50% - 80px); width: 160px; aspect-ratio: 9/16; border-radius: 24px; border: 6px solid var(--bg); background: var(--blush); transform: rotate(-14deg) translateX(-70px); }
-.fan span:nth-child(2) { background: var(--sage); transform: rotate(14deg) translateX(70px); }
-.fan span:nth-child(3) { background: linear-gradient(160deg, var(--lav), var(--sky)); transform: none; display: grid; place-items: center; font-size: 3rem; color: var(--accent); }
-section { padding: 2.5rem 1.2rem; }
-#about { background: var(--sage); border-radius: 32px; }
-#contact { background: var(--blush); border-radius: 32px; margin-top: 1.5rem; text-align: center; }
-.button, .filters button { display: inline-block; border: 1px solid var(--accent); border-radius: 99px; padding: .5rem 1.2rem; font: inherit; text-decoration: none; background: none; color: var(--ink); cursor: pointer; }
-.button, .filters button[aria-pressed="true"] { background: var(--accent); color: var(--on); }
-.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.8rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
-.frame { position: relative; aspect-ratio: 9/16; background: var(--lav); border-radius: 24px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--soft); font-size: .9rem; overflow-wrap: anywhere; }
-.grid > :nth-child(3n+2) .frame, .grid > .frame:nth-child(3n+2) { background: var(--blush); }
-.grid > :nth-child(3n) .frame, .grid > .frame:nth-child(3n) { background: var(--sky); }
-.designs .frame { aspect-ratio: 1; }
-.frame video, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-figcaption { margin-top: .6rem; text-align: center; }
-footer { text-align: center; color: var(--soft); }
-[hidden] { display: none !important; }
-header { display: block; text-align: center; padding-bottom: 1rem; }
-header p { margin-inline: auto; }
-h1 b { display: block; font: 700 .82em/1.2 "Poppins", system-ui, sans-serif; }
-.arc { display: flex; justify-content: center; align-items: center; gap: .7rem; margin-top: 2.5rem; }
-.arc .frame { flex: 0 1 170px; height: 190px; aspect-ratio: auto; padding: .3rem; font-size: .7rem; }
-.arc .frame:nth-child(2), .arc .frame:nth-child(4) { height: 225px; }
-.arc .frame:nth-child(1), .arc .frame:nth-child(5) { height: 270px; }
-.bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-.bento div { border-radius: 20px; padding: 5rem 1.3rem 1.3rem; background: var(--blush); }
-.bento div:nth-child(2) { background: var(--sage); color: #fcf8ee; }
-.bento div:nth-child(3) { background: var(--lav); }
-.bento h3 { line-height: 1.3; }
-#about { color: #fcf8ee; }
-#about ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin-top: 1.5rem; }
-#about li { background: var(--sky); color: var(--ink); border-radius: 14px; padding: 1rem; }
-#contact { background: var(--lav); }
-.grid .frame, .bento div, #about li { box-shadow: 0 18px 30px -18px #0009; transition: transform .3s; }
-.grid .frame:hover, .bento div:hover, #about li:hover { transform: translateY(-8px); }
-.reveal { opacity: 0; transform: translateY(30px); transition: .8s; }
-.reveal.show { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-h1 b { font-family: "Poppins", system-ui, sans-serif; font-weight: 600; }
-h3, .button, nav a { font-weight: 600; }
-.top { background: var(--lav); border-radius: 0 0 40px 40px; }
-.slider { margin-top: 2.5rem; }
-.window { overflow: hidden; padding-block: .5rem; }
-.track { display: flex; }
-.track .frame { flex: none; width: 220px; height: 300px; aspect-ratio: auto; margin-right: 1rem; background: var(--blush); }
-.controls, .dots { display: flex; justify-content: center; align-items: center; gap: .4rem; }
-.controls { gap: 1rem; margin-top: .8rem; }
-.arrow { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on); font-size: 1.6rem; cursor: pointer; }
-.dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 99px; background: var(--soft); cursor: pointer; transition: width .3s; }
-.dots button.on { width: 30px; background: var(--accent); }
-.cut { max-width: 1040px; margin: 1.5rem auto; display: flex; align-items: center; gap: 1rem; padding-inline: 1.2rem; color: var(--soft); }
-.cut::before, .cut::after { content: ""; flex: 1; border-top: 2px dashed var(--blush); }
-.track { align-items: center; height: calc(var(--u) * 270); --u: clamp(.55px, .16vw, 1px); }
-.track .frame { width: calc((100% - 4rem) / 5); height: calc(var(--u) * 270); padding: .2rem; font-size: .7rem; transition: height .6s ease; }
-.track .frame[data-p="1"], .track .frame[data-p="3"] { height: calc(var(--u) * 225); }
-.track .frame[data-p="2"] { height: calc(var(--u) * 190); }
-.track.snap .frame { transition: none; }
-body { overflow-x: hidden; }
-#work, #designs { position: relative; isolation: isolate; padding-block: 5.5rem; }
-#work::before, #designs::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); }
-/* reels: slanted band */
-#work::before { background: var(--lav); clip-path: polygon(0 3rem, 100% 0, 100% calc(100% - 3rem), 0 100%); }
-/* designs: dark arched gallery with staggered pictures */
-#designs { color: #fcf8ee; text-align: center; margin-top: 2rem; }
-#designs::before { background: var(--sage); border-radius: 50% 50% 0 0 / 6rem 6rem 0 0; }
-#designs .grid > :nth-child(even) { margin-top: 3rem; }
-/* about: heading beside the text */
-#about { background: none; color: var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 3rem; padding-block: 5rem; }
-#about h2 { grid-row: span 2; font-size: clamp(3rem, 8vw, 5.5rem); }
-#about ul { grid-column: 1 / -1; }
-/* contact: closing card */
-#contact { background: var(--accent); color: var(--on); border-radius: 40px 40px 0 0; margin-top: 0; padding-block: 4rem; }
-</style>
-</head>
-<body>
-<div class="top">
-<nav><a href="#work">Reels</a><a href="#designs">Designs</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sajina | Video Editor &amp; Content Creator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Jost:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sajina Makaju | Video Editor &amp; Content Creator</title>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Jost:wght@400;600&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          :root {
+            color-scheme: light;
+            --bg: #fcf8ee;
+            --ink: #1f2018;
+            --soft: #66685a;
+            --lav: #eee5d5;
+            --blush: #d9cab2;
+            --sage: #596b45;
+            --sky: #e3f6cf;
+            --accent: #1f2018;
+            --on: #fcf8ee;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              color-scheme: dark;
+              --bg: #181a13;
+              --ink: #f4f1e6;
+              --soft: #b9baa9;
+              --lav: #2b2c22;
+              --blush: #4a4232;
+              --sage: #38462b;
+              --sky: #2c3b20;
+              --accent: #e3f6cf;
+              --on: #181a13;
+            }
+          }
+          * {
+            box-sizing: border-box;
+            margin: 0;
+          }
+          html {
+            scroll-behavior: smooth;
+          }
+          body {
+            background: var(--bg);
+            color: var(--ink);
+            font:
+              20px/1.65 "Jost",
+              system-ui,
+              sans-serif;
+          }
+          h1,
+          h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 700;
+            line-height: 1.1;
+          }
+          h1 {
+            font-size: clamp(2.4rem, 6vw, 4.4rem);
+          }
+          h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+          }
+          a {
+            color: inherit;
+            text-decoration: none;
+          }
+          nav,
+          header,
+          section,
+          footer {
+            max-width: 1040px;
+            margin: auto;
+            padding: 1.2rem;
+          }
+          nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15rem;
+          }
+          nav a {
+            text-decoration: none;
+          }
+          header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            padding-block: 3rem;
+          }
+          header > div:first-child {
+            flex: 1 1 340px;
+          }
+          header p {
+            max-width: 32rem;
+            color: var(--soft);
+            margin: 1rem 0 1.5rem;
+          }
+          .fan {
+            flex: 1 1 280px;
+            height: 340px;
+            position: relative;
+          }
+          .fan span {
+            position: absolute;
+            top: 20px;
+            left: calc(50% - 80px);
+            width: 160px;
+            aspect-ratio: 9/16;
+            border-radius: 24px;
+            border: 6px solid var(--bg);
+            background: var(--blush);
+            transform: rotate(-14deg) translateX(-70px);
+          }
+          .fan span:nth-child(2) {
+            background: var(--sage);
+            transform: rotate(14deg) translateX(70px);
+          }
+          .fan span:nth-child(3) {
+            background: linear-gradient(160deg, var(--lav), var(--sky));
+            transform: none;
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            color: var(--accent);
+          }
+          section {
+            padding: 2.5rem 1.2rem;
+          }
+          #about {
+            background: var(--sage);
+            border-radius: 32px;
+          }
+          #contact {
+            background: var(--blush);
+            border-radius: 32px;
+            margin-top: 1.5rem;
+            text-align: center;
+          }
+          .button,
+          .filters button {
+            display: inline-block;
+            border: 1px solid var(--accent);
+            border-radius: 99px;
+            padding: 0.5rem 1.2rem;
+            font: inherit;
+            text-decoration: none;
+            background: none;
+            color: var(--ink);
+            cursor: pointer;
+          }
+          .button,
+          .filters button[aria-pressed="true"] {
+            background: var(--accent);
+            color: var(--on);
+          }
+          .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+          }
+          .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+          }
+          .frame {
+            position: relative;
+            aspect-ratio: 9/16;
+            background: var(--lav);
+            border-radius: 24px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 1rem;
+            color: var(--soft);
+            font-size: 0.9rem;
+            overflow-wrap: anywhere;
+          }
+          .grid > :nth-child(3n + 2) .frame,
+          .grid > .frame:nth-child(3n + 2) {
+            background: var(--blush);
+          }
+          .grid > :nth-child(3n) .frame,
+          .grid > .frame:nth-child(3n) {
+            background: var(--sky);
+          }
+          .designs .frame {
+            aspect-ratio: 1;
+          }
+          .frame video,
+          .frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+          figcaption {
+            margin-top: 0.6rem;
+            text-align: center;
+          }
+          footer {
+            text-align: center;
+            color: var(--soft);
+          }
+          [hidden] {
+            display: none !important;
+          }
+          header {
+            display: block;
+            text-align: center;
+            padding-bottom: 1rem;
+          }
+          header p {
+            margin-inline: auto;
+          }
+          h1 b {
+            display: block;
+            font:
+              700 0.82em/1.2 "Jost",
+              system-ui,
+              sans-serif;
+          }
+          .arc {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 2.5rem;
+          }
+          .arc .frame {
+            flex: 0 1 170px;
+            height: 190px;
+            aspect-ratio: auto;
+            padding: 0.3rem;
+            font-size: 0.7rem;
+          }
+          .arc .frame:nth-child(2),
+          .arc .frame:nth-child(4) {
+            height: 225px;
+          }
+          .arc .frame:nth-child(1),
+          .arc .frame:nth-child(5) {
+            height: 270px;
+          }
+          .bento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+          }
+          .bento div {
+            border-radius: 20px;
+            padding: 5rem 1.3rem 1.3rem;
+            background: var(--blush);
+          }
+          .bento div:nth-child(2) {
+            background: var(--sage);
+            color: #fcf8ee;
+          }
+          .bento div:nth-child(3) {
+            background: var(--lav);
+          }
+          .bento h3 {
+            line-height: 1.3;
+          }
+          #about {
+            color: #fcf8ee;
+          }
+          #about ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+          }
+          #about li {
+            background: var(--sky);
+            color: var(--ink);
+            border-radius: 14px;
+            padding: 1rem;
+          }
+          #contact {
+            background: var(--lav);
+          }
+          .grid .frame,
+          .bento div,
+          #about li {
+            box-shadow: 0 18px 30px -18px #0009;
+            transition: transform 0.3s;
+          }
+          .grid .frame:hover,
+          .bento div:hover,
+          #about li:hover {
+            transform: translateY(-8px);
+          }
+          .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s;
+          }
+          .reveal.show {
+            opacity: 1;
+            transform: none;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            * {
+              transition: none !important;
+              scroll-behavior: auto !important;
+            }
+          }
+          h1 b {
+            font-family: "Jost", system-ui, sans-serif;
+            font-weight: 600;
+          }
+          h3,
+          .button,
+          nav a {
+            font-weight: 600;
+          }
+          .top {
+            background: var(--lav);
+            border-radius: 0 0 40px 40px;
+          }
+          .slider {
+            margin-top: 2.5rem;
+          }
+          .window {
+            overflow: hidden;
+            padding-block: 0.5rem;
+          }
+          .track {
+            display: flex;
+          }
+          .track .frame {
+            flex: none;
+            width: 220px;
+            height: 300px;
+            aspect-ratio: auto;
+            margin-right: 1rem;
+            background: var(--blush);
+          }
+          .controls,
+          .dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.4rem;
+          }
+          .controls {
+            gap: 1rem;
+            margin-top: 0.8rem;
+          }
+          .arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--accent);
+            color: var(--on);
+            font-size: 1.6rem;
+            cursor: pointer;
+          }
+          .dots button {
+            width: 12px;
+            height: 12px;
+            padding: 0;
+            border: 0;
+            border-radius: 99px;
+            background: var(--soft);
+            cursor: pointer;
+            transition: width 0.3s;
+          }
+          .dots button.on {
+            width: 30px;
+            background: var(--accent);
+          }
+          .cut {
+            max-width: 1040px;
+            margin: 1.5rem auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-inline: 1.2rem;
+            color: var(--soft);
+          }
+          .cut::before,
+          .cut::after {
+            content: "";
+            flex: 1;
+            border-top: 2px dashed var(--blush);
+          }
+          .track {
+            align-items: center;
+            height: calc(var(--u) * 270);
+            --u: clamp(0.55px, 0.16vw, 1px);
+          }
+          .track .frame {
+            width: calc((100% - 4rem) / 5);
+            height: calc(var(--u) * 270);
+            padding: 0.2rem;
+            font-size: 0.7rem;
+            transition: height 0.6s ease;
+          }
+          .track .frame[data-p="1"],
+          .track .frame[data-p="3"] {
+            height: calc(var(--u) * 225);
+          }
+          .track .frame[data-p="2"] {
+            height: calc(var(--u) * 190);
+          }
+          .track.snap .frame {
+            transition: none;
+          }
+          body {
+            overflow-x: hidden;
+          }
+          #work,
+          #designs {
+            position: relative;
+            isolation: isolate;
+            padding-block: 9rem;
+          }
+          #work::before,
+          #designs::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+          }
+          /* reels: slanted band */
+          #work::before {
+            background: var(--lav);
+            clip-path: polygon(0 3rem, 100% 0, 100% calc(100% - 3rem), 0 100%);
+          }
+          /* designs: dark arched gallery with staggered pictures */
+          .reels {
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 2rem 1.5rem;
+          }
+          .reels figure {
+            position: relative;
+            padding: 8px;
+            border-radius: 32px;
+            background: var(--bg);
+            box-shadow: 0 24px 36px -22px #0009;
+            transition: transform 0.3s;
+          }
+          .reels figure:nth-child(even) {
+            transform: translateY(1.5rem);
+          }
+          .reels figure:hover {
+            transform: translateY(-6px);
+          }
+          .reels .grid .frame,
+          .reels .frame {
+            box-shadow: none;
+            transform: none;
+          }
+          .reels figcaption {
+            position: absolute;
+            inset: 8px 8px auto;
+            margin: 0;
+            padding: 1rem 1rem 2.5rem;
+            border-radius: 24px 24px 0 0;
+            background: linear-gradient(#000c, #0000);
+            color: #fff;
+            text-align: left;
+            pointer-events: none;
+            transition: opacity 0.3s;
+          }
+          .reels figcaption small {
+            display: inline-block;
+            background: #e3f6cf;
+            color: #1f2018;
+            border-radius: 99px;
+            padding: 0 0.7rem;
+            font-weight: 600;
+          }
+          .reels figcaption strong {
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 1.25rem;
+            line-height: 1.2;
+          }
+          .reels figure.playing figcaption {
+            opacity: 0;
+          }
+          @media (min-width: 768px) {
+            #about {
+              grid-template-columns: 4fr 8fr;
+            }
+            #about h2 {
+              grid-row: span 3;
+            }
+            #about ul {
+              grid-column: 2;
+            }
+          }
+          @media (max-width: 767px) {
+            #about {
+              grid-template-columns: 1fr;
+            }
+            #about h2 {
+              grid-row: auto;
+            }
+          }
+          .reels {
+            align-items: start;
+          }
+          .reels details {
+            padding: 0.7rem 0.6rem 0.4rem;
+            font-size: 0.95rem;
+            text-align: left;
+          }
+          .reels summary {
+            cursor: pointer;
+            font-weight: 600;
+          }
+          .reels details p {
+            margin-top: 0.5rem;
+            color: var(--soft);
+          }
+          .reels .desc {
+            padding: 0.8rem 0.6rem 0.4rem;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--soft);
+            text-align: left;
+          }
+          .grid.reels {
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 440px), 1fr)
+            );
+          }
+          .reels figure {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr;
+            column-gap: 0.8rem;
+            align-content: start;
+          }
+          .reels .frame {
+            grid-row: span 2;
+            align-self: start;
+          }
+          .reels figcaption {
+            position: static;
+            grid-column: 2;
+            padding: 1rem 0.5rem 0;
+            background: none;
+            color: var(--ink);
+          }
+          .reels figure.playing figcaption {
+            opacity: 1;
+          }
+          .reels .desc {
+            grid-column: 2;
+            padding: 0.7rem 0.5rem;
+          }
+          .reels figure:nth-child(even) {
+            transform: none;
+          }
+          .reels figure:hover {
+            transform: translateY(-6px);
+          }
+          @media (max-width: 520px) {
+            .reels figure {
+              grid-template-columns: 1fr;
+            }
+            .reels .frame,
+            .reels figcaption,
+            .reels .desc {
+              grid-column: 1;
+              grid-row: auto;
+            }
+          }
+          .grid.reels {
+            grid-template-columns: repeat(auto-fill, min(100%, 480px));
+            justify-content: center;
+          }
+          #designs {
+            color: #fcf8ee;
+            text-align: center;
+            margin-top: 2rem;
+          }
+          #designs::before {
+            background: var(--sage);
+            border-radius: 50% 50% 0 0 / 6rem 6rem 0 0;
+          }
+          #designs .grid > :nth-child(even) {
+            margin-top: 3rem;
+          }
+          /* about: heading beside the text */
+          #about {
+            background: none;
+            color: var(--ink);
+            display: grid;
+            grid-template-columns: 4fr 8fr; /* like col-4 and col-8 */
+            /* grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); */
+            column-gap: 1rem;
+            padding-block: 7rem;
+          }
+          #about h2 {
+            grid-row: span 2;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+          }
+          #about ul {
+            grid-column: 1 / -1;
+          }
+          /* contact: closing card */
+          #contact {
+            background: var(--accent);
+            color: var(--on);
+            border-radius: 40px 40px 0 0;
+            margin-top: 0;
+            /* padding-block: 4rem; */
+            max-width: 100%;
+          }
+          #contact img {
+            object-fit: cover;
+            height: 20px;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="top">
+          <nav>
+            <a href="#about">About</a>
+            <a href="#work">Works</a>
+            <a href="#designs">Designs</a>
+            <a href="#contact">Contact</a>
+          </nav>
 
-<header>
-  <h1>Edited by hand, <b>made to be watched.</b></h1>
-  <p>I’m Sajina, a video editor and content creator. I turn products, orders and everyday moments into reels.</p>
-  <a class="button" href="#work">Watch my reels</a>
-  <div class="slider">
-    <div class="window"><div class="track"><div class="frame" data-n="1">Add images/hero1.jpg<img src="images/hero1.jpg" alt="Highlight 1"></div><div class="frame" data-n="2">Add images/hero2.jpg<img src="images/hero2.jpg" alt="Highlight 2"></div><div class="frame" data-n="3">Add images/hero3.jpg<img src="images/hero3.jpg" alt="Highlight 3"></div><div class="frame" data-n="4">Add images/hero4.jpg<img src="images/hero4.jpg" alt="Highlight 4"></div><div class="frame" data-n="5">Add images/hero5.jpg<img src="images/hero5.jpg" alt="Highlight 5"></div><div class="frame" data-n="1">Add images/hero1.jpg<img src="images/hero1.jpg" alt="Highlight 1"></div><div class="frame" data-n="2">Add images/hero2.jpg<img src="images/hero2.jpg" alt="Highlight 2"></div><div class="frame" data-n="3">Add images/hero3.jpg<img src="images/hero3.jpg" alt="Highlight 3"></div><div class="frame" data-n="4">Add images/hero4.jpg<img src="images/hero4.jpg" alt="Highlight 4"></div><div class="frame" data-n="5">Add images/hero5.jpg<img src="images/hero5.jpg" alt="Highlight 5"></div></div></div>
-    <div class="controls"><button class="arrow" id="prev" aria-label="Previous">‹</button><div class="dots"><button aria-label="Picture 1"></button><button aria-label="Picture 2"></button><button aria-label="Picture 3"></button><button aria-label="Picture 4"></button><button aria-label="Picture 5"></button></div><button class="arrow" id="next" aria-label="Next">›</button></div>
-  </div>
-</header>
-</div>
+          <header>
+            <h1>
+              Creative Vision. <br />Thoughtful Editing. <br />Powerful
+              Storytelling.
+            </h1>
+            <p>
+              If my creative approach align with your brand's vision, I'd love
+              to be part of your next project. Let's create something
+              meaningful, engaging and worth watching.
+            </p>
+            <a class="button" href="#work">Let's Work Together</a>
+            <div class="slider">
+              <div class="window">
+                <div class="track">
+                  <div class="frame" data-n="1">
+                    Add images/hero1.jpg<img
+                      src="images/hero1.jpg"
+                      alt="Highlight 1"
+                    />
+                  </div>
+                  <div class="frame" data-n="2">
+                    Add images/hero2.jpg<img
+                      src="images/hero2.jpg"
+                      alt="Highlight 2"
+                    />
+                  </div>
+                  <div class="frame" data-n="3">
+                    Add images/hero3.jpg<img
+                      src="images/hero3.jpg"
+                      alt="Highlight 3"
+                    />
+                  </div>
+                  <div class="frame" data-n="4">
+                    Add images/hero4.jpg<img
+                      src="images/hero4.jpg"
+                      alt="Highlight 4"
+                    />
+                  </div>
+                  <div class="frame" data-n="5">
+                    Add images/hero5.jpg<img
+                      src="images/hero5.jpg"
+                      alt="Highlight 5"
+                    />
+                  </div>
+                  <div class="frame" data-n="1">
+                    Add images/hero1.jpg<img
+                      src="images/hero1.jpg"
+                      alt="Highlight 1"
+                    />
+                  </div>
+                  <div class="frame" data-n="2">
+                    Add images/hero2.jpg<img
+                      src="images/hero2.jpg"
+                      alt="Highlight 2"
+                    />
+                  </div>
+                  <div class="frame" data-n="3">
+                    Add images/hero3.jpg<img
+                      src="images/hero3.jpg"
+                      alt="Highlight 3"
+                    />
+                  </div>
+                  <div class="frame" data-n="4">
+                    Add images/hero4.jpg<img
+                      src="images/hero4.jpg"
+                      alt="Highlight 4"
+                    />
+                  </div>
+                  <div class="frame" data-n="5">
+                    Add images/hero5.jpg<img
+                      src="images/hero5.jpg"
+                      alt="Highlight 5"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="arrow" id="prev" aria-label="Previous">‹</button>
+                <div class="dots">
+                  <button aria-label="Picture 1"></button
+                  ><button aria-label="Picture 2"></button
+                  ><button aria-label="Picture 3"></button
+                  ><button aria-label="Picture 4"></button
+                  ><button aria-label="Picture 5"></button>
+                </div>
+                <button class="arrow" id="next" aria-label="Next">›</button>
+              </div>
+            </div>
+          </header>
+        </div>
+        <section id="about">
+          <h2>About me</h2>
+          <p>
+            I'm Sajina Makaju, a Video Editor and aspiring Content Director from
+            Nepal.
+          </p>
+          <p>
+            I enjoy turning ideas into engaging visual stories through creative
+            editing, camera work and sound design. From YouTube videos and
+            product showcases to promotional reels and informative content, I
+            love experimenting with different storytelling styles.
+            <br />Beyond video production, I'm passionate about swimming and
+            enjoy coaching others to learn the skill. Both creativity and
+            swimming keep me curious, challenged and constantly learning.
+          </p>
+        </section>
+        <!-- <section id="reveal">
+      <h2>What I create</h2>
+      <div class="bento">
+        <div>
+          <h3>Ads and product videos</h3>
+          <p>Show what you sell, clearly and quickly.</p>
+        </div>
+        <div>
+          <h3>Behind the order</h3>
+          <p>From order received to packed and delivered.</p>
+        </div>
+        <div>
+          <h3>Stories and information</h3>
+          <p>Personal moments and helpful explainers.</p>
+        </div>
+      </div>
+    </section> -->
+        <section id="work">
+          <h2>Reels</h2>
+          <div class="filters">
+            <button data-f="all" aria-pressed="true">All</button>
+            <button data-f="ads" aria-pressed="false">Ads &amp; Promos</button>
+            <button data-f="product" aria-pressed="false">
+              Product Videos
+            </button>
+            <button data-f="orders" aria-pressed="false">
+              Behind the Order
+            </button>
+            <button data-f="info" aria-pressed="false">Informative</button>
+            <button data-f="stories" aria-pressed="false">
+              Stories &amp; Lifestyle
+            </button>
+          </div>
+          <div class="grid reels">
+            <figure data-c="ads">
+              <div class="frame">
+                Add videos/ads.mp4<video
+                  src="media/ads-01.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Ad</small><strong>Father’s Day Mugs</strong>
+              </figcaption>
+              <p class="desc">
+                Creatively edited a Father’s Day promotional reel featuring
+                handmade Nepali mugs, using thoughtful camera angles, engaging
+                visual composition, smooth transitions and carefully selected
+                background music to capture the emotional bond between fathers
+                and children.
+              </p>
+            </figure>
+            <figure data-c="ads">
+              <div class="frame">
+                Add videos/ads.mp4<video
+                  src="media/ads-02.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Ad</small><strong>Friendship Day Mugs</strong>
+              </figcaption>
+              <p class="desc">
+                Produced a Friendship Day promotional video featuring friends,
+                using a popular English soundtrack, engaging shot sequences and
+                creative editing to capture the spirit of friendship.
+              </p>
+            </figure>
+            <figure data-c="product">
+              <div class="frame">
+                Add videos/product.mp4<video
+                  src="media/product-01.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Product</small><strong>Showcase varities</strong>
+              </figcaption>
+              <p class="desc">
+                Showcased all seven product color variations through creative
+                camera angles, dynamic shots and visual transitions,
+                highlighting each color uniquely while keeping the video
+                engaging and visually appealing.
+              </p>
+            </figure>
+            <figure data-c="product">
+              <div class="frame">
+                Add videos/product.mp4<video
+                  src="media/product-02.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Product</small><strong>Showcase varities</strong>
+              </figcaption>
+              <p class="desc">
+                Showcased the Groot-designed plant pot by pairing it with a
+                suitable plant, using creative product styling, camera angles
+                and visual composition to highlight its character and aesthetic
+                appeal.
+              </p>
+            </figure>
+            <figure data-c="product">
+              <div class="frame">
+                Add videos/product.mp4<video
+                  src="media/product-03.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Product</small><strong>Showcase varities</strong>
+              </figcaption>
+              <p class="desc">
+                Showcased different plant varieties in the same Groot-designed
+                pot, using creative camera angles and visual composition to
+                highlight its versatility and aesthetic appeal.
+              </p>
+            </figure>
+            <figure data-c="orders">
+              <div class="frame">
+                Add videos/bts-01.mp4<video
+                  src="media/bts-01.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Product</small><strong>Showcase varities</strong>
+              </figcaption>
+              <p class="desc">
+                Produced a customer journey video showcasing the complete order
+                process, from receiving and packaging to delivery and customer
+                appreciation. Highlighted happy customer moments and festive
+                celebrations to build brand trust and connection.
+              </p>
+            </figure>
+            <figure data-c="info">
+              <div class="frame">
+                Add videos/bts-01.mp4<video
+                  src="media/bts-01.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Informative</small><strong>Showcase varities</strong>
+              </figcaption>
+              <p class="desc">
+                Produced a customer journey video showcasing the complete order
+                process, from receiving and packaging to delivery and customer
+                appreciation. Highlighted happy customer moments and festive
+                celebrations to build brand trust and connection.
+              </p>
+            </figure>
+            <figure data-c="stories">
+              <div class="frame">
+                Add videos/bts-01.mp4<video
+                  src="media/story-01.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Story</small><strong>Short scene</strong>
+              </figcaption>
+              <p class="desc">
+                Scripted and directed a short action sequence with kids, using
+                dual-camera shots, coordinated movements and creative editing to
+                create a playful shootout scene.
+              </p>
+            </figure>
+            <figure data-c="stories">
+              <div class="frame">
+                Add videos/bts-01.mp4<video
+                  src="media/story-02.mov"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Story</small><strong>Short scene</strong>
+              </figcaption>
+              <p class="desc">
+                Captured and edited a Kumari Puja video during the auspicious
+                festival of Indra Jatra, documenting the cultural traditions and
+                meaningful moments with my nieces through thoughtful framing and
+                storytelling.
+              </p>
+            </figure>
+            <figure data-c="stories">
+              <div class="frame">
+                Add videos/bts-01.mp4<video
+                  src="media/story-03.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              <figcaption>
+                <small>Story</small><strong>Short scene</strong>
+              </figcaption>
+              <p class="desc">
+                Captured and edited a playful day-out video with my niece, using
+                candid moments and natural storytelling to preserve the fun and
+                spontaneity of the experience.
+              </p>
+            </figure>
+          </div>
+        </section>
+        <section id="about">
+          <h2>What I Create</h2>
+          <p>
+            I create videos ranging from long-form YouTube content to short-form
+            reels, product showcases, promotional videos and informative
+            content. I enjoy experimenting with camera angles, music, visual
+            composition and editing to bring ideas and stories to life.
+          </p>
+          <p>
+            Whether it's a brand story, a product or an everyday experience, I
+            love finding creative ways to make it worth watching.
+          </p>
+        </section>
 
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>
+            <a href="mailto:makaju.sazeena@gmail.com"
+              >makaju.sazeena@gmail.com</a
+            >
+          </p>
+          <p>
+            <a href="tel: +977 9808771674"
+              >+977 9808771674 | Nepal
+              <img src="images/nepal-flag.png" alt="Flag of Nepal"
+            /></a>
+          </p>
+        </section>
 
+        <!-- <footer>I designed and built this website myself.</footer> -->
 
-<section>
-  <h2>What I create</h2>
-  <div class="bento">
-    <div><h3>Ads and product videos</h3><p>Show what you sell, clearly and quickly.</p></div>
-    <div><h3>Behind the order</h3><p>From order received to packed and delivered.</p></div>
-    <div><h3>Stories and information</h3><p>Personal moments and helpful explainers.</p></div>
-  </div>
-</section>
-
-<section id="work">
-  <h2>Reels</h2>
-  <div class="filters">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="ads" aria-pressed="false">Ads &amp; Promos</button>
-    <button data-f="product" aria-pressed="false">Product Videos</button>
-    <button data-f="orders" aria-pressed="false">Behind the Order</button>
-    <button data-f="info" aria-pressed="false">Informative</button>
-    <button data-f="stories" aria-pressed="false">Stories &amp; Lifestyle</button>
-  </div>
-  <div class="grid reels">
-    <figure data-c="ads"><div class="frame">Add videos/ads.mp4<video src="videos/ads.mp4" controls playsinline preload="metadata"></video></div><figcaption>Ad reel: write your goal here</figcaption></figure>
-    <figure data-c="product"><div class="frame">Add videos/product.mp4<video src="videos/product.mp4" controls playsinline preload="metadata"></video></div><figcaption>Product video: name the product</figcaption></figure>
-    <figure data-c="orders"><div class="frame">Add videos/orders.mp4<video src="videos/orders.mp4" controls playsinline preload="metadata"></video></div><figcaption>Order packed and delivered</figcaption></figure>
-    <figure data-c="info"><div class="frame">Add videos/info.mp4<video src="videos/info.mp4" controls playsinline preload="metadata"></video></div><figcaption>Informative reel: name the topic</figcaption></figure>
-    <figure data-c="stories"><div class="frame">Add videos/story.mp4<video src="videos/story.mp4" controls playsinline preload="metadata"></video></div><figcaption>Personal story: add a title</figcaption></figure>
-  </div>
-</section>
-
-<section id="designs">
-  <h2>Designs</h2>
-  <div class="grid designs">
-    <div class="frame">Add images/design1.jpg<img src="images/design1.jpg" alt="Design 1"></div>
-    <div class="frame">Add images/design2.jpg<img src="images/design2.jpg" alt="Design 2"></div>
-    <div class="frame">Add images/design3.jpg<img src="images/design3.jpg" alt="Design 3"></div>
-  </div>
-</section>
-
-<section id="about">
-  <h2>About me</h2>
-  <p>Write 2 or 3 lines about yourself and the kind of content you enjoy making.</p>
-  <ul><li>Video editing</li><li>Content creation</li><li>Basic web design</li><li>Add your editing apps</li></ul>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-  <p><a href="mailto:youremail@example.com">youremail@example.com</a></p>
-  <p><a href="https://www.instagram.com/">Instagram (add your profile link)</a></p>
-</section>
-
-<footer>I designed and built this website myself.</footer>
-
-<script>
-document.querySelectorAll('.frame video, .frame img').forEach(m => m.addEventListener('error', () => m.hidden = true));
-const buttons = document.querySelectorAll('.filters button');
-buttons.forEach(b => b.addEventListener('click', () => {
-  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('.reels figure').forEach(f => {
-    f.hidden = b.dataset.f !== 'all' && f.dataset.c !== b.dataset.f;
-    if (f.hidden) f.querySelector('video').pause();
-  });
-}));
-const watch = new IntersectionObserver(list => list.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('show'); watch.unobserve(e.target); }
-}));
-document.querySelectorAll('section').forEach(s => { s.classList.add('reveal'); watch.observe(s); });
-const track = document.querySelector('.track'), dots = document.querySelectorAll('.dots button');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let busy = false, timer;
-const step = () => track.firstElementChild.offsetWidth + 16;
-function mark() { dots.forEach((d, i) => d.classList.toggle('on', i + 1 == track.firstElementChild.dataset.n)); }
-function paint(shift) { [...track.children].forEach((c, i) => c.dataset.p = i - shift); }
-function move(dir, count = 1) {
-  if (busy) return;
-  busy = true;
-  clearTimeout(timer);
-  const ms = still ? 0 : 600;
-  if (dir < 0) for (let i = 0; i < count; i++) track.prepend(track.lastElementChild);
-  track.style.transition = 'none';
-  track.style.transform = `translateX(${dir < 0 ? -step() * count : 0}px)`;
-  track.classList.add('snap');
-  paint(dir < 0 ? count : 0);
-  track.offsetWidth;
-  track.classList.remove('snap');
-  paint(dir < 0 ? 0 : count);
-  track.style.transition = `transform ${ms}ms ease`;
-  track.style.transform = `translateX(${dir < 0 ? 0 : -step() * count}px)`;
-  setTimeout(() => {
-    if (dir > 0) for (let i = 0; i < count; i++) track.append(track.firstElementChild);
-    track.style.transition = 'none';
-    track.style.transform = 'none';
-    track.classList.add('snap');
-    paint(0);
-    track.offsetWidth;
-    busy = false;
-    mark();
-    play();
-  }, ms);
-}
-function play() { clearTimeout(timer); if (!still) timer = setTimeout(() => move(1), 3000); }
-document.getElementById('next').addEventListener('click', () => move(1));
-document.getElementById('prev').addEventListener('click', () => move(-1));
-dots.forEach((d, i) => d.addEventListener('click', () => {
-  const count = (i + 1 - track.firstElementChild.dataset.n + 5) % 5;
-  if (count) move(1, count);
-}));
-paint(0);
-mark();
-play();
-</script>
-</body>
+        <script>
+          document
+            .querySelectorAll(".frame video, .frame img")
+            .forEach((m) =>
+              m.addEventListener("error", () => (m.hidden = true)),
+            );
+          const buttons = document.querySelectorAll(".filters button");
+          buttons.forEach((b) =>
+            b.addEventListener("click", () => {
+              buttons.forEach((x) => x.setAttribute("aria-pressed", x === b));
+              document.querySelectorAll(".reels figure").forEach((f) => {
+                f.hidden = b.dataset.f !== "all" && f.dataset.c !== b.dataset.f;
+                if (f.hidden) f.querySelector("video").pause();
+              });
+            }),
+          );
+          const watch = new IntersectionObserver((list) =>
+            list.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("show");
+                watch.unobserve(e.target);
+              }
+            }),
+          );
+          document.querySelectorAll("section").forEach((s) => {
+            s.classList.add("reveal");
+            watch.observe(s);
+          });
+          const track = document.querySelector(".track"),
+            dots = document.querySelectorAll(".dots button");
+          const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          let busy = false,
+            timer;
+          const step = () => track.firstElementChild.offsetWidth + 16;
+          function mark() {
+            dots.forEach((d, i) =>
+              d.classList.toggle(
+                "on",
+                i + 1 == track.firstElementChild.dataset.n,
+              ),
+            );
+          }
+          function paint(shift) {
+            [...track.children].forEach((c, i) => (c.dataset.p = i - shift));
+          }
+          function move(dir, count = 1) {
+            if (busy) return;
+            busy = true;
+            clearTimeout(timer);
+            const ms = still ? 0 : 600;
+            if (dir < 0)
+              for (let i = 0; i < count; i++)
+                track.prepend(track.lastElementChild);
+            track.style.transition = "none";
+            track.style.transform = `translateX(${dir < 0 ? -step() * count : 0}px)`;
+            track.classList.add("snap");
+            paint(dir < 0 ? count : 0);
+            track.offsetWidth;
+            track.classList.remove("snap");
+            paint(dir < 0 ? 0 : count);
+            track.style.transition = `transform ${ms}ms ease`;
+            track.style.transform = `translateX(${dir < 0 ? 0 : -step() * count}px)`;
+            setTimeout(() => {
+              if (dir > 0)
+                for (let i = 0; i < count; i++)
+                  track.append(track.firstElementChild);
+              track.style.transition = "none";
+              track.style.transform = "none";
+              track.classList.add("snap");
+              paint(0);
+              track.offsetWidth;
+              busy = false;
+              mark();
+              play();
+            }, ms);
+          }
+          function play() {
+            clearTimeout(timer);
+            if (!still) timer = setTimeout(() => move(1), 3000);
+          }
+          document
+            .getElementById("next")
+            .addEventListener("click", () => move(1));
+          document
+            .getElementById("prev")
+            .addEventListener("click", () => move(-1));
+          dots.forEach((d, i) =>
+            d.addEventListener("click", () => {
+              const count = (i + 1 - track.firstElementChild.dataset.n + 5) % 5;
+              if (count) move(1, count);
+            }),
+          );
+          paint(0);
+          mark();
+          play();
+        </script>
+      </body>
+    </html>
+  </head>
 </html>
